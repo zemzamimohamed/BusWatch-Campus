@@ -1,6 +1,6 @@
 # BusWatch Campus — Suivi Collaboratif des Bus Universitaires (Nador)
 
-Application mobile **Flutter & Dart** réalisée dans le cadre du module **Développement Mobile** (Département IT2I — Filière ILCS, Semestre 3, École Supérieure de Technologie de Nador).
+Application mobile **Flutter & Dart** réalisée dans le cadre du module **Développement Mobile** (Filière ILCS, Semestre 3, École Supérieure de Technologie de Nador).
 
 **BusWatch Campus** permet aux étudiants de consulter les lignes de bus desservant les campus de Nador, de connaître le dernier arrêt signalé, l'état du bus, son niveau d'affluence et l'heure d'arrivée estimée (**ETA**) aux arrêts suivants, grâce aux signalements collaboratifs enregistrés localement dans **SQLite**.
 
