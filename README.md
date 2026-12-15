@@ -1,12 +1,13 @@
 # BusWatch Campus — Suivi Collaboratif des Bus Universitaires (Nador)
 
-Professeur encadrant : RABHI Ouzayr
+**Année Universitaire :** 2025/2026
 
-Réalisé par :
+**Professeur encadrant :** RABHI Ouzayr
 
-Zemzami Mohamed
-Adarraz Abdellah
-Al Yarrudi Moustafa
+**Réalisé par :**
+- Zemzami Mohamed
+- Adarraz Abdellah
+- Al Yarrudi Moustafa
 
 Application mobile **Flutter & Dart** réalisée dans le cadre du module **Développement Mobile** (Filière ILCS, Semestre 3, École Supérieure de Technologie de Nador).
 
