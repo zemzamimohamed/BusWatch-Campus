@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rapport de Projet — BusWatch Campus</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      font-size: 10.5pt;
+    }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 255mm;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 28px 32px;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%, #eff6ff 100%);
+      page-break-after: always;
+    }
+    .cover-header {
+      border-bottom: 3px solid #1565c0;
+      padding-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .school-info {
+      font-size: 9.5pt;
+      color: #0d47a1;
+      font-weight: 700;
+    }
+    .dept-box {
+      background: #e3f2fd;
+      border-left: 4px solid #1565c0;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-top: 22px;
+      font-size: 10pt;
+    }
+    .cover-title-block {
+      text-align: center;
+      margin: 36px 0;
+    }
+    .badge {
+      display: inline-block;
+      background: #1565c0;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+    .cover-title-block h1 {
+      font-size: 26pt;
+      color: #0d47a1;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.5px;
+    }
+    .cover-title-block p {
+      font-size: 13pt;
+      color: #334155;
+      margin: 0;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #ffffff;
+    }
+    .meta-table th, .meta-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 10pt;
+    }
+    .meta-table th {
+      background: #0d47a1;
+      color: #ffffff;
+      width: 34%;
+    }
+    h2 {
+      color: #0d47a1;
+      border-bottom: 2px solid #1565c0;
+      padding-bottom: 5px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 14pt;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #1565c0;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 11.5pt;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 9px 0; text-align: justify; }
+    ul { margin: 6px 0 10px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid #1565c0;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 9.8pt;
+    }
+    .warn {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 9.8pt;
+    }
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.5pt;
+    }
+    table.data th, table.data td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data th {
+      background: #1565c0;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    table.data tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 9pt;
+      color: #0f172a;
+    }
+    .screens-grid {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+    .phone-mock {
+      width: 32%;
+      border: 2px solid #1e293b;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f8fafc;
+      font-size: 8pt;
+    }
+    .phone-top {
+      background: linear-gradient(135deg, #0d47a1, #1565c0);
+      color: #ffffff;
+      padding: 10px 10px 8px 10px;
+    }
+    .phone-top strong { display: block; font-size: 9pt; }
+    .phone-body { padding: 8px; }
+    .mock-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px;
+      margin-bottom: 6px;
+    }
+    .pill-blue {
+      display: inline-block;
+      background: #1565c0;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 7.5pt;
+    }
+    .pill-green {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 7pt;
+    }
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 7pt;
+    }
+    .pill-red {
+      display: inline-block;
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 7pt;
+    }
+    .page-break { page-break-before: always; }
+    .footer-note {
+      margin-top: 18px;
+      font-size: 8.5pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE DE GARDE -->
+  <section class="cover">
+    <div>
+      <div class="cover-header">
+        <div class="school-info">
+          ROYAUME DU MAROC<br/>
+          Université Mohammed Premier Oujda<br/>
+          École Supérieure de Technologie de Nador
+        </div>
+        <div class="school-info" style="text-align:right;">
+          Module : Développement Mobile<br/>
+          Semestre 3 — 2026<br/>
+          Soutenance : Mercredi 16 Décembre
+        </div>
+      </div>
+
+      <div class="dept-box">
+        <strong>Département :</strong> Innovation Technologique et Ingénierie Informatique (IT2I)<br/>
+        <strong>Filière :</strong> Ingénierie Logicielle et Cybersécurité (ILCS)
+      </div>
+
+      <div class="cover-title-block">
+        <div class="badge">RAPPORT DE PROJET — GROUPE DE 3 ÉTUDIANTS</div>
+        <h1>BusWatch Campus</h1>
+        <p>Application Collaborative de Suivi des Bus Universitaires (Nador)</p>
+      </div>
+    </div>
+
+    <div>
+      <table class="meta-table">
+        <tr>
+          <th>Périmètre fonctionnel</th>
+          <td>Socle de base (Groupe de 3 étudiants) : Base locale SQLite, recherche ligne/arrêt, chronologie ETA, signalement rapide et anti-spam 2 min.</td>
+        </tr>
+        <tr>
+          <th>Technologies principales</th>
+          <td>Flutter, Dart, SQLite (<code>sqflite</code>, <code>path</code>), <code>intl</code>, <code>material_ui</code></td>
+        </tr>
+        <tr>
+          <th>Membres du groupe (3)</th>
+          <td>Étudiant 1 (Base SQLite &amp; Modèles) • Étudiant 2 (ETA, Anti-Spam &amp; Tests) • Étudiant 3 (Interface UI &amp; Livrables)</td>
+        </tr>
+        <tr>
+          <th>Livrable Android</th>
+          <td><code>app-release.apk</code> (compilation Release vérifiée)</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONTENU PRINCIPAL -->
+  <h2>1. Présentation synthétique du projet</h2>
+  <h3>1.1 Contexte et problématique</h3>
+  <p>
+    Sur les trajets reliant le centre-ville de Nador, les quartiers périphériques et les pôles universitaires
+    (EST Nador, Faculté des Sciences, Cité Universitaire), les étudiants attendent régulièrement aux arrêts sans
+    disposer d'un suivi GPS en temps réel. Ils ignorent si le bus est déjà passé, s'il est en retard, complet
+    ou immobilisé en raison d'une panne.
+  </p>
+  <p>
+    <strong>BusWatch Campus</strong> répond à ce besoin par une approche collaborative simple : lorsqu'un étudiant
+    observe un bus à un arrêt, il publie un signalement en quelques secondes (ligne, arrêt, état, affluence).
+    L'application calcule automatiquement l'heure d'arrivée estimée (<strong>ETA</strong>) pour les arrêts suivants.
+  </p>
+
+  <h3>1.2 Périmètre retenu (Groupe de 3 étudiants)</h3>
+  <div class="callout">
+    Conformément au cahier des charges pour un <strong>groupe de 3 étudiants</strong>, l'application implémente
+    l'intégralité du socle de base hors-ligne sur <strong>SQLite</strong> : aucune dépendance à Firebase,
+    à l'authentification, aux votes (+1/-1) ou aux graphiques statistiques n'est incluse.
+  </div>
+
+  <h2>2. Architecture logicielle et choix techniques</h2>
+  <h3>2.1 Organisation modulaire du code (<code>lib/</code>)</h3>
+  <p>
+    Le projet suit une séparation claire des responsabilités entre la persistance des données, la logique métier
+    et les interfaces utilisateurs :
+  </p>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Dossier</th>
+        <th>Fichiers</th>
+        <th>Responsabilité technique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>lib/models/</code></td>
+        <td><code>bus_line.dart</code>, <code>bus_stop.dart</code>, <code>report.dart</code></td>
+        <td>Modèles immuables avec sérialisation <code>toMap()</code> / <code>fromMap()</code> et énumération <code>BusStatus</code>.</td>
+      </tr>
+      <tr>
+        <td><code>lib/data/</code></td>
+        <td><code>db_helper.dart</code>, <code>demo_seeder.dart</code>, <code>bus_repository.dart</code></td>
+        <td>Création du schéma SQLite (3 tables), peuplement initial Nador, requêtes de recherche et garde-fou transactionnel.</td>
+      </tr>
+      <tr>
+        <td><code>lib/services/</code></td>
+        <td><code>eta_calculator.dart</code>, <code>anti_spam_service.dart</code></td>
+        <td>Calcul des ETA cumulatifs par arrêt et vérification stricte du délai anti-spam de 2 minutes.</td>
+      </tr>
+      <tr>
+        <td><code>lib/screens/</code></td>
+        <td><code>home_screen.dart</code>, <code>line_detail_screen.dart</code>, <code>add_report_screen.dart</code></td>
+        <td>Navigation fluide à 2 onglets (Accueil / Signalements), détail de ligne avec chronologie et formulaire rapide.</td>
+      </tr>
+      <tr>
+        <td><code>lib/widgets/</code> &amp; <code>theme/</code></td>
+        <td><code>app_theme.dart</code>, <code>bus_line_card.dart</code>, <code>stop_timeline_tile.dart</code>, <code>status_badge.dart</code>, <code>crowd_indicator.dart</code>, <code>report_card.dart</code></td>
+        <td>Charte graphique Bleu &amp; Blanc unifiée (Material 3) et composants réutilisables.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 Modèle relationnel SQLite (3 tables)</h3>
+  <ul>
+    <li><strong><code>bus_lines</code></strong> : <code>id</code> (PK), <code>code</code> (UNIQUE), <code>name</code>, <code>color_hex</code>.</li>
+    <li><strong><code>bus_stops</code></strong> : <code>id</code> (PK), <code>line_id</code> (FK CASCADE), <code>name</code>, <code>stop_order</code>, <code>mins_from_prev</code>.</li>
+    <li><strong><code>reports</code></strong> : <code>id</code> (PK), <code>line_id</code> (FK CASCADE), <code>stop_id</code> (FK CASCADE), <code>status</code>, <code>crowd_level</code> (1–3), <code>created_at</code> (ISO-8601).</li>
+  </ul>
+  <p>
+    Les clés étrangères (<code>PRAGMA foreign_keys = ON</code>) et deux index (<code>idx_bus_stops_line_order</code>,
+    <code>idx_reports_line_created</code>) garantissent l'intégrité des données et la rapidité des requêtes locales.
+  </p>
+
+  <h3>2.3 Calcul automatique d'ETA et protection anti-spam</h3>
+  <p>
+    À partir du dernier signalement d'une ligne à l'arrêt <em>k</em> et à l'heure <em>t<sub>0</sub></em>,
+    <code>EtaCalculator.calculate()</code> classe les arrêts précédents en <em>Déjà passé</em>, marque l'arrêt
+    <em>k</em> comme position actuelle, puis additionne successivement <code>mins_from_prev</code> pour les arrêts
+    suivants (par exemple : signalement à 08:10 + 6 min = 08:16, + 8 min = 08:24, + 4 min = 08:28). Si l'état
+    signalé est <code>PANNE</code>, les arrêts en aval passent automatiquement à l'état <em>Service perturbé</em>.
+  </p>
+  <p>
+    Pour éviter la saturation par des publications répétitives, <code>AntiSpamService</code> bloque tout nouveau
+    signalement sur la <strong>même ligne</strong> pendant <strong>120 secondes</strong> (2 minutes) tant côté
+    formulaire (avec compte à rebours en direct) que dans <code>BusRepository.addReport()</code>.
+  </p>
+
+  <div class="page-break"></div>
+
+  <h2>3. Jeu de données de démonstration (Nador)</h2>
+  <div class="warn">
+    <strong>Note importante :</strong> Les 4 lignes, arrêts et durées inter-arrêts ci-dessous sont des
+    <strong>données de démonstration</strong> créées pour les tests académiques et ne représentent pas des horaires officiels.
+  </div>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Trajet de démonstration</th>
+        <th>Arrêts ordonnés (durée inter-arrêt)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>L12</strong></td>
+        <td>Gare Routière — Centre-Ville — EST Nador</td>
+        <td>1. Gare Routière (0) → 2. Centre-Ville (+6) → 3. Bibliothèque (+5) → 4. Cité Universitaire (+7) → 5. Faculté des Sciences (+4) → 6. EST Nador (+5)</td>
+      </tr>
+      <tr>
+        <td><strong>L04</strong></td>
+        <td>Corniche Nador — Centre-Ville — Campus Selouane</td>
+        <td>1. Corniche Nador (0) → 2. Marché Central (+5) → 3. Centre-Ville (+4) → 4. Rond-Point Taza (+6) → 5. Cité Universitaire (+8) → 6. Campus Selouane (+5)</td>
+      </tr>
+      <tr>
+        <td><strong>L08</strong></td>
+        <td>Hay Al Matar — Hôpital Hassani — EST Nador</td>
+        <td>1. Hay Al Matar (0) → 2. Boulevard Hassan II (+5) → 3. Hôpital Hassani (+6) → 4. Gare Routière (+7) → 5. EST Nador (+8)</td>
+      </tr>
+      <tr>
+        <td><strong>L15</strong></td>
+        <td>Al Aaroui — Selouane — Faculté des Sciences</td>
+        <td>1. Al Aaroui Centre (0) → 2. Zone Industrielle (+7) → 3. Entrée Selouane (+6) → 4. EST Nador (+4) → 5. Cité Universitaire (+5) → 6. Bibliothèque (+3) → 7. Faculté des Sciences (+4)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Aperçu des interfaces de l'application (Bleu &amp; Blanc)</h2>
+  <div class="screens-grid">
+    <div class="phone-mock">
+      <div class="phone-top">
+        <strong>BusWatch Campus</strong>
+        <span>Suivi collaboratif • Nador</span>
+      </div>
+      <div class="phone-body">
+        <div class="mock-card" style="color:#64748b;">🔍 Rechercher ligne ou arrêt...</div>
+        <div class="mock-card">
+          <span class="pill-blue">L12</span> <strong>Gare — EST Nador</strong><br/>
+          <span class="pill-green">À l'heure / Passage</span><br/>
+          Signalé à Centre-Ville • Affluence 2/3<br/>
+          <span class="pill-amber">ETA Bibliothèque : +5 min</span>
+        </div>
+        <div class="mock-card">
+          <span class="pill-blue">L04</span> <strong>Corniche — Selouane</strong><br/>
+          <span class="pill-amber">En retard</span> • Marché Central
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-mock">
+      <div class="phone-top">
+        <strong>Ligne L12</strong>
+        <span>Gare Routière — EST Nador</span>
+      </div>
+      <div class="phone-body">
+        <div class="mock-card" style="background:#eff6ff;">
+          <strong>Dernier bus : Centre-Ville</strong><br/>
+          Prochain arrêt : Bibliothèque<br/>
+          Affluence : Moyenne (2/3)
+        </div>
+        <div class="mock-card">🟢 1. Gare Routière — <em>Passé</em></div>
+        <div class="mock-card" style="border-color:#1565c0;background:#e3f2fd;">
+          🚌 <strong>2. Centre-Ville — Signalé</strong>
+        </div>
+        <div class="mock-card">🟡 3. Bibliothèque — <span class="pill-amber">ETA +5 min</span></div>
+        <div class="mock-card">🟡 4. Cité Universitaire — <span class="pill-amber">ETA +12 min</span></div>
+      </div>
+    </div>
+
+    <div class="phone-mock">
+      <div class="phone-top">
+        <strong>Nouveau signalement</strong>
+        <span>4 choix rapides</span>
+      </div>
+      <div class="phone-body">
+        <div class="mock-card"><strong>1. Ligne :</strong> L12 — Gare — EST Nador</div>
+        <div class="mock-card"><strong>2. Arrêt :</strong> 2. Centre-Ville</div>
+        <div class="mock-card">
+          <strong>3. État :</strong><br/>
+          <span class="pill-green">Passage</span> <span class="pill-amber">Complet</span> <span class="pill-red">Panne</span>
+        </div>
+        <div class="mock-card">
+          <strong>4. Affluence :</strong> 1 Faible | <strong>2 Moyenne</strong> | 3 Élevée
+        </div>
+        <div class="mock-card" style="background:#fee2e2;color:#991b1b;">
+          ⏱ Protection anti-spam (2 min) active sur cette ligne.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>5. Tests, validation et difficultés rencontrées</h2>
+  <h3>5.1 Vérifications effectuées</h3>
+  <ul>
+    <li><strong>Analyse statique (<code>flutter analyze</code>)</strong> : 0 erreur et 0 avertissement.</li>
+    <li><strong>Tests unitaires &amp; SQLite (<code>eta_and_antispam_test.dart</code>, <code>repository_sqlite_test.dart</code>)</strong> : 7 tests réussis vérifiant le calcul ETA exact, la suspension en cas de panne, le blocage anti-spam de 120 s, le peuplement de 4 lignes (5–7 arrêts) et la recherche par ligne ou arrêt.</li>
+    <li><strong>Test d'intégration UI (<code>widget_test.dart</code>)</strong> : parcours complet validé (accueil → recherche « Corniche » → détail L12 → publication d'un signalement → blocage anti-spam immédiat au retour sur L12).</li>
+    <li><strong>Build Release Android</strong> : génération réussie de <code>build/app/outputs/flutter-apk/app-release.apk</code>.</li>
+  </ul>
+
+  <h3>5.2 Difficultés rencontrées et solutions</h3>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Difficulté rencontrée</th>
+        <th>Solution technique mise en œuvre</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Exécution des tests widgets avec <code>sqflite_common_ffi</code> asynchrone sous <code>FakeAsync</code>.</td>
+        <td>Injection d'un <code>DbHelper</code> configurable (base en mémoire pour les tests) et avancement contrôlé via <code>tester.runAsync()</code>.</td>
+      </tr>
+      <tr>
+        <td>Compatibilité Flutter 3.47+ (dépréciation de <code>flutter/material.dart</code> au profit de <code>material_ui</code>).</td>
+        <td>Migration propre des imports vers <code>package:material_ui/material_ui.dart</code> afin d'obtenir une analyse statique sans aucun avertissement.</td>
+      </tr>
+      <tr>
+        <td>Risque de contournement de l'anti-spam si la vérification n'est faite que côté interface.</td>
+        <td>Double validation : vérification proactive avec minuteur dans <code>AddReportScreen</code> et contrôle strict dans <code>BusRepository.addReport()</code> levant <code>AntiSpamException</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Tableau de répartition « Qui a fait quoi » (3 étudiants)</h2>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Étudiant</th>
+        <th>Rôle principal</th>
+        <th>Modules &amp; réalisations concrètes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Étudiant 1</strong></td>
+        <td>Architecture Données &amp; SQLite</td>
+        <td>Conception du schéma SQLite (<code>db_helper.dart</code>), implémentation des modèles (<code>bus_line.dart</code>, <code>bus_stop.dart</code>, <code>report.dart</code>), création du jeu de données Nador (<code>demo_seeder.dart</code>) et requêtes du dépôt (<code>bus_repository.dart</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Étudiant 2</strong></td>
+        <td>Logique Métier &amp; Tests</td>
+        <td>Développement de l'algorithme ETA (<code>eta_calculator.dart</code>), du garde-fou anti-spam 2 minutes (<code>anti_spam_service.dart</code>), écriture et validation des tests unitaires, SQLite FFI et tests widgets.</td>
+      </tr>
+      <tr>
+        <td><strong>Étudiant 3</strong></td>
+        <td>UI/UX Flutter &amp; Livrables</td>
+        <td>Charte Bleu &amp; Blanc (<code>app_theme.dart</code>), écrans (<code>home_screen.dart</code>, <code>line_detail_screen.dart</code>, <code>add_report_screen.dart</code>), widgets réutilisables, rédaction du <code>README.md</code>, du rapport PDF, des slides et compilation de l'APK release.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    BusWatch Campus — EST Nador • Module Développement Mobile (IT2I / ILCS S3) • Données de démonstration académiques
+  </div>
+
+</body>
+</html>

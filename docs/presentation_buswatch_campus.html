@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Présentation — BusWatch Campus</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #e2e8f0;
+    }
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      background: #ffffff;
+      padding: 46px 58px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    .slide-cover {
+      background: linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #0288d1 100%);
+      color: #ffffff;
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .slide-title {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #0d47a1;
+      margin: 0;
+    }
+    .slide-tag {
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 11pt;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card-blue {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3, .card-blue h3 {
+      margin: 0 0 10px 0;
+      font-size: 15.5pt;
+      color: #0d47a1;
+    }
+    ul {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 13.5pt;
+      line-height: 1.55;
+    }
+    li { margin-bottom: 8px; }
+    p { font-size: 13.5pt; line-height: 1.5; margin: 0 0 10px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: #1565c0;
+      color: #ffffff;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .eta-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .eta-node {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-size: 11.5pt;
+    }
+    .eta-node.active {
+      border-color: #1565c0;
+      background: #e3f2fd;
+    }
+    .eta-arrow {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #1565c0;
+    }
+    code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 11.5pt;
+    }
+    @media screen {
+      .slide { margin: 20px auto; box-shadow: 0 12px 32px rgba(15,23,42,0.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1 -->
+  <section class="slide slide-cover">
+    <div style="display:flex;justify-content:space-between;font-size:12pt;opacity:0.92;">
+      <span>EST Nador • Département IT2I • Filière ILCS (Semestre 3)</span>
+      <span>Module : Développement Mobile • 16 Décembre</span>
+    </div>
+    <div style="margin:auto 0;">
+      <div style="display:inline-block;background:rgba(255,255,255,0.18);padding:8px 18px;border-radius:24px;font-weight:700;font-size:12pt;margin-bottom:18px;">
+        SOUTENANCE PROJET — GROUPE DE 3 ÉTUDIANTS
+      </div>
+      <h1 style="font-size:44pt;margin:0 0 14px 0;letter-spacing:-1px;">BusWatch Campus</h1>
+      <p style="font-size:19pt;color:#dbeafe;margin:0 0 26px 0;">
+        Application collaborative de suivi des bus universitaires à Nador (Flutter, Dart &amp; SQLite)
+      </p>
+      <div style="display:flex;gap:14px;font-size:12.5pt;">
+        <span style="background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:10px;">Base locale SQLite</span>
+        <span style="background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:10px;">ETA automatique</span>
+        <span style="background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:10px;">Anti-spam 2 min</span>
+        <span style="background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:10px;">APK Release Android</span>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12pt;opacity:0.9;">
+      <span>Équipe : Étudiant 1 • Étudiant 2 • Étudiant 3</span>
+      <span>Slide 1 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Contexte &amp; Problématique</h2>
+      <span class="slide-tag">Besoin terrain</span>
+    </div>
+    <div class="slide-body cols-2">
+      <div class="card">
+        <h3>Situation actuelle sur les lignes campus</h3>
+        <ul>
+          <li>Absence de suivi GPS temps réel sur les trajets universitaires à Nador.</li>
+          <li>Incertitude aux arrêts : le bus est-il déjà passé, en retard, complet ou en panne ?</li>
+          <li>Attentes prolongées entre Centre-Ville, Gare Routière, Cité U, Faculté et EST Nador.</li>
+        </ul>
+      </div>
+      <div class="card-blue">
+        <h3>Notre réponse : BusWatch Campus</h3>
+        <ul>
+          <li>Information collaborative partagée par les étudiants en <strong>4 choix rapides</strong>.</li>
+          <li>Estimation automatique de l'heure d'arrivée (<strong>ETA</strong>) aux arrêts suivants.</li>
+          <li>Application légère, 100 % en français, fonctionnant hors-ligne grâce à <strong>SQLite</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 2 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Périmètre Fonctionnel (Groupe de 3)</h2>
+      <span class="slide-tag">Cahier des charges</span>
+    </div>
+    <div class="slide-body cols-3">
+      <div class="card">
+        <h3>1. Accueil &amp; Recherche</h3>
+        <ul>
+          <li>Liste des 4 lignes de démonstration Nador.</li>
+          <li>Recherche instantanée par code (<code>L12</code>) ou arrêt (<code>EST Nador</code>).</li>
+          <li>Fil des derniers signalements avec filtre par ligne.</li>
+        </ul>
+      </div>
+      <div class="card-blue">
+        <h3>2. Détail Ligne &amp; ETA</h3>
+        <ul>
+          <li>Liste ordonnée de 5 à 7 arrêts par ligne.</li>
+          <li>Position du dernier bus, état et affluence (1–3).</li>
+          <li>Chronologie visuelle avec calcul d'ETA automatique.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. Signalement &amp; Garde-fou</h3>
+        <ul>
+          <li>Formulaire rapide : ligne, arrêt, 4 états, affluence 1–3.</li>
+          <li>Blocage anti-spam de <strong>2 minutes</strong> par ligne.</li>
+          <li>Socle SQLite pur (sans Firebase, auth, votes ni stats).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 3 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Architecture &amp; Base de Données SQLite</h2>
+      <span class="slide-tag">Conception</span>
+    </div>
+    <div class="slide-body cols-2">
+      <div class="card">
+        <h3>Architecture en couches (<code>lib/</code>)</h3>
+        <ul>
+          <li><code>models/</code> : <code>BusLine</code>, <code>BusStop</code>, <code>Report</code> (<code>toMap</code>/<code>fromMap</code>).</li>
+          <li><code>data/</code> : <code>DbHelper</code>, <code>DemoSeeder</code>, <code>BusRepository</code>.</li>
+          <li><code>services/</code> : <code>EtaCalculator</code>, <code>AntiSpamService</code>.</li>
+          <li><code>screens/</code> &amp; <code>widgets/</code> : UI Bleu &amp; Blanc Material 3.</li>
+        </ul>
+      </div>
+      <div class="card-blue">
+        <h3>3 Tables relationnelles SQLite</h3>
+        <table>
+          <tr><th>Table</th><th>Champs clés</th></tr>
+          <tr><td><code>bus_lines</code></td><td><code>id</code>, <code>code</code>, <code>name</code>, <code>color_hex</code></td></tr>
+          <tr><td><code>bus_stops</code></td><td><code>id</code>, <code>line_id</code> (FK), <code>name</code>, <code>stop_order</code>, <code>mins_from_prev</code></td></tr>
+          <tr><td><code>reports</code></td><td><code>id</code>, <code>line_id</code> (FK), <code>stop_id</code> (FK), <code>status</code>, <code>crowd_level</code>, <code>created_at</code></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 4 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Jeu de Données Nador (Démonstration)</h2>
+      <span class="slide-tag">Données non officielles</span>
+    </div>
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr><th>Ligne</th><th>Trajet</th><th>Arrêts</th><th>Points clés desservis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>L12</strong></td><td>Gare Routière — Centre-Ville — EST Nador</td><td>6 arrêts</td><td>Gare Routière, Centre-Ville, Bibliothèque, Cité U, Faculté, EST Nador</td></tr>
+          <tr><td><strong>L04</strong></td><td>Corniche Nador — Centre-Ville — Campus Selouane</td><td>6 arrêts</td><td>Corniche, Marché Central, Centre-Ville, Rond-Point Taza, Cité U, Selouane</td></tr>
+          <tr><td><strong>L08</strong></td><td>Hay Al Matar — Hôpital Hassani — EST Nador</td><td>5 arrêts</td><td>Hay Al Matar, Bd Hassan II, Hôpital Hassani, Gare Routière, EST Nador</td></tr>
+          <tr><td><strong>L15</strong></td><td>Al Aaroui — Selouane — Faculté des Sciences</td><td>7 arrêts</td><td>Al Aaroui, Zone Ind., Entrée Selouane, EST Nador, Cité U, Biblio, Faculté</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;color:#64748b;font-size:11.5pt;">
+        * Les parcours et durées inter-arrêts sont générés à des fins de démonstration académique uniquement.
+      </p>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 5 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Calcul Automatique d'ETA</h2>
+      <span class="slide-tag">EtaCalculator</span>
+    </div>
+    <div class="slide-body">
+      <p>À partir du dernier signalement (ex. Centre-Ville à <strong>08:10</strong>, état <code>PASSAGE</code>, affluence 2/3), les durées inter-arrêts sont cumulées :</p>
+      <div class="eta-flow">
+        <div class="eta-node"><strong>1. Gare Routière</strong><br/><span style="color:#0d9488;">Déjà passé</span></div>
+        <div class="eta-arrow">+5 min →</div>
+        <div class="eta-node active"><strong>2. Centre-Ville</strong><br/><strong style="color:#1565c0;">Signalé 08:10</strong></div>
+        <div class="eta-arrow">+6 min →</div>
+        <div class="eta-node"><strong>3. Bibliothèque</strong><br/><strong style="color:#b45309;">ETA 08:16</strong></div>
+        <div class="eta-arrow">+8 min →</div>
+        <div class="eta-node"><strong>4. Cité U</strong><br/><strong style="color:#b45309;">ETA 08:24</strong></div>
+        <div class="eta-arrow">+4 min →</div>
+        <div class="eta-node"><strong>5. Faculté</strong><br/><strong style="color:#b45309;">ETA 08:28</strong></div>
+      </div>
+      <div class="card-blue" style="margin-top:10px;">
+        <strong>Cas particulier <code>PANNE</code> :</strong> les arrêts suivants passent automatiquement en état <em>Service perturbé</em> sans horaire trompeur.
+      </div>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 6 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Signalement Rapide &amp; Anti-Spam (2 min)</h2>
+      <span class="slide-tag">AntiSpamService</span>
+    </div>
+    <div class="slide-body cols-2">
+      <div class="card">
+        <h3>Formulaire en 4 choix rapides</h3>
+        <ul>
+          <li><strong>Ligne :</strong> sélection via <code>DropdownButtonFormField</code>.</li>
+          <li><strong>Arrêt :</strong> liste ordonnée chargée dynamiquement.</li>
+          <li><strong>État :</strong> <code>PASSAGE</code>, <code>COMPLET</code>, <code>RETARD</code>, <code>PANNE</code> (<code>ChoiceChip</code>).</li>
+          <li><strong>Affluence :</strong> niveau <code>1</code> (Faible), <code>2</code> (Moyenne), <code>3</code> (Élevée).</li>
+        </ul>
+      </div>
+      <div class="card-blue">
+        <h3>Garde-fou Anti-Spam</h3>
+        <ul>
+          <li>Vérifie l'écart entre <code>DateTime.now()</code> et le dernier signalement de la ligne.</li>
+          <li>Si <code>écart &lt; 120 secondes</code> : blocage + bannière avec compte à rebours en direct.</li>
+          <li>Contrôle doublé dans <code>BusRepository.addReport()</code> (<code>AntiSpamException</code>).</li>
+          <li>Les autres lignes restent immédiatement signalables.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 7 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Identité Visuelle Bleu &amp; Blanc</h2>
+      <span class="slide-tag">UI / UX</span>
+    </div>
+    <div class="slide-body cols-3">
+      <div class="card-blue">
+        <h3>Accueil &amp; Recherche</h3>
+        <p>En-tête dégradé bleu, barre de recherche unifiée (ligne/arrêt), cartes de lignes synthétiques et aperçu des signalements récents.</p>
+      </div>
+      <div class="card">
+        <h3>Chronologie des arrêts</h3>
+        <p>Carte récapitulative (prochain arrêt, état, affluence) suivie d'une frise verticale claire différenciant passé, position actuelle et ETA.</p>
+      </div>
+      <div class="card-blue">
+        <h3>Navigation fluide</h3>
+        <p>Barre inférieure à 2 vues (<code>Accueil</code> / <code>Signalements</code>), bouton d'action flottant « Signaler un bus » et rafraîchissement instantané.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 8 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2 class="slide-title">Validation Technique &amp; Répartition (3 Étudiants)</h2>
+      <span class="slide-tag">Qualité &amp; Équipe</span>
+    </div>
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr><th>Membre</th><th>Domaine</th><th>Contributions principales</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Étudiant 1</strong></td><td>Base SQLite &amp; Modèles</td><td>Schéma 3 tables, <code>DemoSeeder</code> (Nador), modèles <code>toMap/fromMap</code>, <code>BusRepository</code>.</td></tr>
+          <tr><td><strong>Étudiant 2</strong></td><td>Services &amp; Tests</td><td><code>EtaCalculator</code>, <code>AntiSpamService</code>, tests unitaires, tests SQLite FFI et test widget complet.</td></tr>
+          <tr><td><strong>Étudiant 3</strong></td><td>UI Flutter &amp; Livrables</td><td>Thème Bleu/Blanc, 3 écrans + 5 widgets, <code>README.md</code>, rapport PDF, slides et APK Release.</td></tr>
+        </tbody>
+      </table>
+      <div class="card-blue" style="margin-top:16px;">
+        <strong>Résultats vérifiés :</strong> <code>flutter analyze</code> (0 erreur) • <code>flutter test</code> (8/8 tests réussis) • <code>app-release.apk</code> généré.
+      </div>
+    </div>
+    <div class="slide-footer"><span>BusWatch Campus — EST Nador</span><span>Slide 9 / 10</span></div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide slide-cover">
+    <div style="font-size:13pt;opacity:0.9;">Démonstration en direct — BusWatch Campus</div>
+    <div style="margin:auto 0;">
+      <h2 style="font-size:34pt;color:#ffffff;margin:0 0 20px 0;">Scénario de Démonstration Live</h2>
+      <ul style="font-size:16pt;line-height:1.7;">
+        <li><strong>Étape 1 :</strong> Recherche d'un arrêt (ex. <em>EST Nador</em> ou <em>Corniche</em>) depuis l'écran d'accueil.</li>
+        <li><strong>Étape 2 :</strong> Consultation de la ligne <strong>L12</strong> et lecture de la chronologie des arrêts + ETA.</li>
+        <li><strong>Étape 3 :</strong> Publication d'un signalement rapide et vérification immédiate des nouveaux ETA.</li>
+        <li><strong>Étape 4 :</strong> Démonstration du blocage anti-spam de 2 minutes sur la même ligne.</li>
+      </ul>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5pt;">
+      <span>Merci pour votre attention — Questions ?</span>
+      <span>Slide 10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>
