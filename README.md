@@ -25,7 +25,6 @@
 
 [📖 À propos](#about) &nbsp;•&nbsp;
 [✨ Fonctionnalités](#features) &nbsp;•&nbsp;
-[📸 Captures](#screenshots) &nbsp;•&nbsp;
 [🛠️ Technologies](#tech) &nbsp;•&nbsp;
 [🏗️ Architecture](#architecture) &nbsp;•&nbsp;
 [🚀 Installation](#install) &nbsp;•&nbsp;
@@ -126,29 +125,6 @@ flowchart LR
     style C fill:#FFEBEE,stroke:#E53935,color:#B71C1C
     style D fill:#E8F5E9,stroke:#43A047,color:#1B5E20
 ```
-
-<br/>
-
-<a id="screenshots"></a>
-
-## 📸 Captures d'écran
-
-Les captures d'écran de l'application seront ajoutées ici. Les trois écrans de l'application sont :
-
-| 🏠 Accueil | 🗺️ Détail de ligne | 📝 Nouveau signalement |
-| :---: | :---: | :---: |
-| `HomeScreen` | `LineDetailScreen` | `AddReportScreen` |
-| Recherche, cartes des lignes et fil des signalements | Résumé du dernier bus et chronologie des arrêts avec ETA | Formulaire rapide avec protection anti-spam |
-
-<!--
-Pour ajouter vos captures : placez vos images dans docs/screenshots/ puis remplacez le tableau ci-dessus par :
-
-<div align="center">
-  <img src="docs/screenshots/home.png" width="250" alt="Écran d'accueil"/>
-  <img src="docs/screenshots/line_detail.png" width="250" alt="Détail d'une ligne"/>
-  <img src="docs/screenshots/add_report.png" width="250" alt="Nouveau signalement"/>
-</div>
--->
 
 <br/>
 
