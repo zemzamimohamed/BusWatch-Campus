@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="BusWatch Campus — Suivi collaboratif des bus universitaires de Nador" width="100%"/>
+<img src="assets/banner.gif" alt="BusWatch Campus — Suivi collaboratif des bus universitaires de Nador" width="100%"/>
 
 <br/>
 
